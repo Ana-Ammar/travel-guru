@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #F9A51A;
+}
+
+#root {
+  margin: 0 auto;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+}
+
+.tag-font {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.arrow-btn {
+  @apply bg-white p-3 active:scale-95 transition-transform rounded-full shadow-none cursor-pointer
+}
+
+.input-field {
+  @apply w-full mt-1 input bg-gray-100 font-semibold text-black
+}
