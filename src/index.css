@@ -30,3 +30,7 @@
 .input-field {
   @apply w-full mt-1 input bg-gray-100 font-semibold text-black
 }
+
+.login-input-field {
+  @apply input border-0 border-b border-gray-400 rounded-none focus:outline-none focus:border-primary
+}

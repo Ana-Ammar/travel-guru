@@ -1,9 +1,9 @@
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import logo from "../assets/logo.png";
 
-const Navbar = () => {
+const Navbar = ({textWhite = true, searchVisible = true}) => {
   return (
-    <div className="navbar text-base-100 w-11/12 mx-auto flex justify-between items-center py-5">
+    <nav className={`navbar ${textWhite ? "text-base-100" : "text-black"} w-11/12 mx-auto flex justify-between items-center`}>
       <div className="flex">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -29,10 +29,11 @@ const Navbar = () => {
           ></ul>
         </div>
 
-        <img src={logo} className="h-14 w-28 invert contrast-200" />
+        <img src={logo} className={`h-14 w-28 ${textWhite && "invert contrast-200"}`} />
       </div>
 
-      <label className="input input-sm bg-white/20 border-base-100">
+      {
+        searchVisible && <label className="input input-sm bg-white/20 border-base-100">
         <svg
           className="h-[1em] opacity-70"
           xmlns="http://www.w3.org/2000/svg"
@@ -51,12 +52,13 @@ const Navbar = () => {
         </svg>
         <input type="search" required placeholder="Search your Destination" />
       </label>
+      }
 
 
       <div className="hidden lg:flex">
         <ul className=" menu menu-horizontal px-1">
             <li>
-                <NavLink>News</NavLink>
+                <NavLink to="/  ">News</NavLink>
             </li>
             <li>
                 <NavLink>Destination</NavLink>
@@ -70,9 +72,11 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="">
-        <a className="btn btn-primary text-black btn-sm shadow-none">Login</a>
+        <Link
+        to="/auth"
+         className="btn btn-primary text-black btn-sm shadow-none">Login</Link>
       </div>
-    </div>
+    </nav>
   );
 };
 
