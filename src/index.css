@@ -34,3 +34,11 @@
 .login-input-field {
   @apply input border-0 border-b border-gray-400 rounded-none focus:outline-none focus:border-primary
 }
+
+.auth-form-btn {
+  @apply btn w-full btn-primary hover:bg-primary/80 border-none text-black rounded-none
+}
+
+.social-login-btn {
+  @apply btn w-full bg-white border border-gray-300 rounded-full hover:bg-gray-100 flex items-center justify-center gap-3
+}

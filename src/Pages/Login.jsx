@@ -1,13 +1,32 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { FaFacebookF, FaGoogle } from "react-icons/fa";
 import { Link } from "react-router";
+import AuthContext from "../Provider/AuthContext";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const { setUser, loginWithEmail } = useContext(AuthContext);
+
+  const handleLogIn = (e) => {
+    e.preventDefault()
+    loginWithEmail(email, password)
+    .then(res => {
+        setUser(res.user)
+        console.log(res.user)
+    })
+    .catch(err => {
+        console.log(err.code, err.message)
+    })
+  }
+
   return (
     <div className="max-w-sm mx-auto mt-4">
-      <form className="card w-full border border-gray-300 p-8">
+      <form 
+      onSubmit={handleLogIn}
+      className="card w-full border border-gray-300 p-8">
         {/* Title */}
         <h1 className="text-2xl font-bold mb-6">Login</h1>
 
@@ -15,7 +34,8 @@ const Login = () => {
         <div className="mb-4">
           <input
             type="email"
-            name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
             className="login-input-field"
           />
@@ -25,7 +45,8 @@ const Login = () => {
         <div className="relative mb-2">
           <input
             type={`${showPassword ? "text" : "password"}`}
-            name="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="Password"
             className="login-input-field"
           />
@@ -57,9 +78,7 @@ const Login = () => {
         </div>
 
         {/* Login Button */}
-        <button className="btn w-full btn-primary hover:bg-primary/80 border-none text-black rounded-none">
-          Login
-        </button>
+        <button className="auth-form-btn">Login</button>
 
         {/* Signup Link */}
         <p className="text-center text-[16px] mt-4">
@@ -75,12 +94,12 @@ const Login = () => {
 
       {/* Social Login Buttons */}
       <div className="space-y-3">
-        <button className="btn w-full bg-white border border-gray-300 rounded-full hover:bg-gray-100 flex items-center justify-center gap-3">
+        <button className="social-login-btn">
           <FaFacebookF className="text-blue-600 text-lg" />
           Continue with Facebook
         </button>
 
-        <button className="btn w-full bg-white border border-gray-300 rounded-full hover:bg-gray-100 flex items-center justify-center gap-3">
+        <button className="social-login-btn">
           <FaGoogle className="text-red-500 text-lg" />
           Continue with Google
         </button>
